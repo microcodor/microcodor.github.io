@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content: ProjectDescription } = await render(project);
+const experiments = await getCollection('experiments', (entry) => entry.data.project.id === project.id);
+experiments.sort((a, b) => a.data.step - b.data.step || a.data.date.localeCompare(b.data.date));
+const records = await Promise.all(experiments.map(async (entry) => ({ ...entry, ...(await render(entry)) })));
+const projectPath = `/projects/${project.id}/`;
+const stepLinks = records.map(({ id, data }) => ({
+  label: `${String(data.step).padStart(2, '0')}　${data.title}`,
+  link: `${projectPath}#${encodeURIComponent(id)}`,
+  attrs: { 'data-project-section': encodeURIComponent(id) },
+}));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: project.data.title,
+    description: `${project.data.title}的项目介绍与实验记录。`,
+    tableOfContents: false,
+  }}
+  sidebar={[
+    { label: '返回工作台', link: '/' },
+    { label: '项目概览', link: `${projectPath}#_top`, attrs: { 'data-project-section': '_top', 'aria-current': 'location' } },
+    ...(stepLinks.length ? [{ label: '实验步骤', items: stepLinks }] : []),
+  ]}
+>
+  <div class="project-doc-intro">
+    <div class="project-doc-meta">
+      <span class="project-doc-board">{project.data.board}</span>
+      <span>{project.data.status}</span>
+    </div>
+    <ProjectDescription />
+  </div>
+
+  {records.length ? records.map(({ id, data, Content }) => (
+    <section class="project-doc-record" aria-labelledby={id}>
+      <h2 id={id}>{data.title}</h2>
+      <div class="project-doc-meta">
+        <span>第 {data.step} 步</span>
+        <time datetime={data.date}>{data.date}</time>
+        {data.step === project.data.currentStep && <span class="project-doc-current">当前实验</span>}
+      </div>
+      <div class="project-doc-body"><Content /></div>
+    </section>
+  )) : <p>这个项目还没有实验记录。</p>}
+</StarlightPage>
+
+<script>
+  const sidebar = document.getElementById('starlight__sidebar');
+  const sectionLinks = sidebar?.querySelectorAll<HTMLAnchorElement>('[data-project-section]');
+
+  function markCurrentSection() {
+    const section = location.hash.slice(1) || '_top';
+    sectionLinks?.forEach((link) => {
+      if (link.dataset.projectSection === section) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  sectionLinks?.forEach((link) => link.addEventListener('click', () => {
+    if (sidebar?.matches(':popover-open')) sidebar.hidePopover();
+  }));
+  markCurrentSection();
+  window.addEventListener('hashchange', markCurrentSection);
+</script>

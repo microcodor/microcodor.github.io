@@ -1,0 +1,102 @@
+:root {
+  --sl-nav-height: 3.25rem;
+  --sl-sidebar-width: 16.5rem;
+  --sl-content-width: 43rem;
+  --sl-text-body: 0.9375rem;
+  --sl-text-h1: clamp(1.5rem, 2.3vw, 1.75rem);
+  --sl-text-h2: 1.125rem;
+  --sl-text-h5: 0.875rem;
+  --sl-line-height: 1.65;
+  --sl-color-accent-low: #482a1d;
+  --sl-color-accent: #e3936e;
+  --sl-color-accent-high: #ffc3a3;
+}
+
+:root[data-theme='light'] {
+  --sl-color-bg: #fbfaf7;
+  --sl-color-bg-nav: #f4f1eb;
+  --sl-color-bg-sidebar: #f7f5f0;
+  --sl-color-hairline: #ddd8cf;
+  --sl-color-accent-low: #f5e3d7;
+  --sl-color-accent: #98401c;
+  --sl-color-accent-high: #783215;
+}
+
+.site-title {
+  color: var(--sl-color-white);
+  font-size: 1rem;
+}
+
+.sidebar-content a[aria-current='location'] {
+  color: var(--sl-color-accent-high);
+  background: var(--sl-color-accent-low);
+  font-weight: 600;
+}
+
+.sidebar-content [data-project-section]:not([data-project-section='_top']) {
+  padding-inline-start: calc(0.5rem + 2em);
+  text-indent: -2em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 72rem) {
+  .main-pane {
+    --sl-content-margin-inline: 3rem auto;
+  }
+}
+
+main > .content-panel {
+  padding-block: 1rem;
+}
+
+main > .content-panel + .content-panel {
+  padding-top: 0;
+  border-top: 0;
+}
+
+#_top {
+  margin-top: 0.5rem;
+}
+
+.project-doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  color: var(--sl-color-gray-3);
+  font-size: 0.75rem;
+}
+
+.project-doc-board,
+.project-doc-meta time {
+  font-family: var(--__sl-font-mono);
+}
+
+.project-doc-board {
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+  background: var(--sl-color-bg-inline-code);
+  color: var(--sl-color-text);
+}
+
+.project-doc-current {
+  color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content .project-doc-record {
+  margin-top: 1.125rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content .project-doc-record h2 {
+  margin-top: 0;
+}
+
+.sl-markdown-content .project-doc-record h2:target {
+  color: var(--sl-color-text-accent);
+}
+
+.sl-markdown-content :is(.project-doc-intro, .project-doc-body, .project-doc-record) > * + * {
+  margin-top: 0.375rem;
+}

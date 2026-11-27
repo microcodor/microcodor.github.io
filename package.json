@@ -1,13 +1,15 @@
 {
-  "devDependencies": {
-    "vitepress": "^2.0.0-alpha.17"
-  },
+  "name": "esp32-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
-  "engines": {
-    "node": ">=22.0.0"
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.1"
   }
 }

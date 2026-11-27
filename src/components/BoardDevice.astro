@@ -1,0 +1,121 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { kind: CollectionEntry<'projects'>['data']['device'] }
+const { kind } = Astro.props;
+---
+<div class:list={['device', kind]} aria-hidden="true">
+  {kind === 'climate' && <>
+    <div class="lcd-pcb"><i class="mount"></i><i class="mount"></i><div class="lcd-frame">
+      <div class="lcd-glass"><b>°C</b><i class="waveform"></i><span>% RH</span></div>
+    </div><div class="lcd-header"></div></div>
+  </>}
+  {kind === 'lamp' && <>
+    <div class="lamp-base"></div><div class="lamp-post"></div><div class="lamp-arm"></div>
+    <div class="lamp-hinge"></div><div class="lamp-shade"><i></i></div><div class="lamp-light"></div>
+  </>}
+  {kind === 'probe' && <>
+    <div class="probe-tine upper"></div><div class="probe-tine lower"></div>
+    <div class="probe-head"><i></i><b></b></div><div class="probe-plug"></div>
+  </>}
+  {kind === 'rover' && <>
+    <div class="tyre tyre-left"></div><div class="tyre tyre-right"></div>
+    <div class="chassis"><div class="motor motor-left"></div><div class="motor motor-right"></div>
+      <div class="drive-board"><i></i></div><div class="battery"></div></div>
+    <div class="line-sensors"><i></i><i></i><i></i></div>
+  </>}
+  {kind === 'air-sensor' && <>
+    <div class="air-pcb"><div class="air-shell">
+      <div class="air-inlet"><i></i></div>
+      <div class="air-vents"></div><b class="air-mark">PM2.5</b><i class="air-lamp"></i>
+    </div></div><div class="air-connector"></div>
+  </>}
+  {kind === 'generic' && <div class="generic-package"></div>}
+  <span class="node-pad"></span>
+</div>
+<style>
+  .device {
+    position: relative; flex: none; width: 158px; height: 92px;
+    filter: drop-shadow(2px 5px 3px #020a09a8);
+  }
+  .device > *, .device i, .device b, .device span { position: absolute; }
+  .node-pad { z-index: 4; width: 7px; height: 7px; border: 1.5px solid #e1bc77; background: #514432; border-radius: 50%; transform: translate(-50%, -50%); top: 50%; left: 100%; }
+  .climate { width: 168px; height: 82px; transform: rotate(-5deg); }
+  .lcd-pcb { inset: 0; border: 1px solid #9aaa81; border-radius: 4px; background: linear-gradient(130deg,#4b7860,#204235 72%); box-shadow: inset 0 -2px 0 #112b1f; }
+  .mount { width: 5px; height: 5px; border-radius: 50%; background: #133327; box-shadow: 0 0 0 1.5px #d2b980; top: 6px; left: 6px; }
+  .mount + .mount { left: auto; top: auto; right: 6px; bottom: 6px; }
+  .lcd-frame { position: absolute; inset: 9px 15px 10px 13px; border: 3px outset #404c44; border-radius: 5px; background: #192522; padding: 4px; }
+  .lcd-glass { position: relative; height: 100%; overflow: hidden; border: 1px inset #52684f; color: #293e34; background: repeating-linear-gradient(0deg,transparent 0 2px,#343d2c12 2px 3px),linear-gradient(135deg,#c0cbaa,#8fa78c); box-shadow: inset 1px 2px 4px #3a50395e; }
+  .lcd-glass b { top: 4px; left: 7px; font: bold 22px var(--mono); }
+  .lcd-glass span { left: 8px; bottom: 3px; font: 8px var(--mono); }
+  .waveform { inset: 12px 6px 9px 45px; background: #304e40; clip-path: polygon(0 70%,18% 70%,25% 58%,40% 58%,54% 12%,66% 56%,76% 38%,85% 42%,100% 14%,100% 25%,85% 53%,76% 48%,65% 68%,53% 25%,42% 68%,26% 68%,20% 80%,0 80%); }
+  .lcd-header { position: absolute; inset: -3px 31px auto auto; width: 58px; height: 7px; border-block: 1px solid #504c3a; background: repeating-linear-gradient(90deg,#222d28 0 2px,#cbb381 2px 5px,#222d28 5px 7px); }
+  .lamp { width: 134px; height: 116px; }
+  .lamp-base { left: 0; bottom: 2px; width: 80px; height: 16px; border-radius: 50% 50% 18% 18%; border: 1px solid #bfab7e; background: linear-gradient(#baa47b,#776a4b 52%,#483e30 56%,#887556); }
+  .lamp-post, .lamp-arm { border: 1px solid #c7b084; background: linear-gradient(90deg,#7b6951,#d6c39c 45%,#857151 80%); width: 7px; transform-origin: 50% 100%; }
+  .lamp-post { bottom: 15px; height: 62px; left: 38px; transform: rotate(-18deg); }
+  .lamp-arm { bottom: 72px; height: 64px; left: 19px; transform: rotate(68deg); }
+  .lamp-hinge { bottom: 67px; left: 17px; width: 13px; height: 13px; background: radial-gradient(circle,#3c4136 22%,#b7ae8b 28% 48%,#796d54 53%); border-radius: 50%; }
+  .lamp-shade { z-index: 1; top: 15px; left: 67px; width: 53px; height: 29px; transform: rotate(24deg); background: linear-gradient(120deg,#9e7541,#e7c487 45%,#a78453); border-radius: 45% 45% 12% 12%; clip-path: polygon(29% 0,68% 0,100% 90%,98% 100%,2% 100%,0 90%); }
+  .lamp-shade i { bottom: 0; left: 3%; width: 94%; height: 4px; border-radius: 50%; background: #f0d39f; }
+  .lamp-light { left: 56px; top: 41px; width: 68px; height: 57px; opacity: .08; transform: rotate(24deg); background: linear-gradient(#ffeab2,transparent); clip-path: polygon(18% 0,81% 0,100% 100%,0 100%); }
+  .lamp .node-pad { top: auto; bottom: 4px; left: 4px; }
+  .probe { width: 169px; height: 53px; transform: rotate(-16deg); }
+  .probe-tine { left: 0; width: 106px; height: 13px; clip-path: polygon(0 50%,11% 0,100% 0,100% 100%,11% 100%); background: linear-gradient(#d3b06b,#716340 18% 26%,#bc9e5e 27% 61%,#5e563b 62% 70%,#c9ad73 72%); }
+  .upper { top: 7px; } .lower { bottom: 7px; }
+  .probe-head { inset: 0 14px 0 86px; background: linear-gradient(135deg,#335b52,#152f2b); border: 1px solid #bbab74; clip-path: polygon(0 12%,14% 0,100% 0,100% 100%,14% 100%,0 88%); }
+  .probe-head i { left: 15px; top: 16px; width: 18px; height: 17px; background: #242d2a; border: 2px solid #78837a; box-shadow: 0 -3px 0 #ad9c77,0 3px 0 #ad9c77; }
+  .probe-head b { left: 42px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: #8d9b67; }
+  .probe-plug { right: 0; top: 12px; width: 25px; height: 29px; border: 2px outset #cac9ac; background: repeating-linear-gradient(0deg,#bbbba4 0 4px,#797d70 4px 6px); }
+  .rover { width: 117px; height: 114px; transform: rotate(13deg); }
+  .tyre { top: 28px; width: 20px; height: 66px; border: 2px solid #121b18; border-radius: 7px; background: repeating-linear-gradient(155deg,#192320 0 3px,#475048 4px 6px,#252f29 7px 9px); box-shadow: 0 0 0 1px #738175; }
+  .tyre-left { left: 1px; } .tyre-right { right: 1px; }
+  .chassis { position: absolute; inset: 12px 17px 2px; border-radius: 36% 36% 19% 19%; border: 2px solid #c6ac77; background: linear-gradient(135deg,#958459,#776d49 56%,#a28b5c); box-shadow: inset 0 0 0 2px #504e3d; }
+  .motor { position: absolute; top: 37px; width: 12px; height: 29px; border: 1px solid #878874; background: linear-gradient(90deg,#666f64,#d1c8ac,#7d8879); }
+  .motor-left { left: 1px; } .motor-right { right: 1px; }
+  .drive-board { position: absolute; inset: 15px 17px auto; height: 38px; background: #28423c; border: 1px solid #bbc2a0; }
+  .drive-board i { inset: 7px 8px; border: 2px dashed #adab91; background: #232c28; }
+  .battery { position: absolute; bottom: 11px; left: 15px; right: 15px; height: 20px; border-radius: 4px; background: linear-gradient(#526558,#8f9f80 43%,#43574a 85%); border-inline: 3px solid #c2bca0; }
+  .line-sensors { top: 1px; left: 32px; width: 53px; height: 16px; border-radius: 5px 5px 2px 2px; background: #273e36; border: 1px solid #a0a387; display: flex; align-items: center; justify-content: space-evenly; }
+  .line-sensors i { position: static; width: 6px; height: 6px; border: 1px solid #acb099; border-radius: 50%; background: #26312a; }
+  .rover .node-pad { left: 20px; top: 77%; }
+  .air-sensor { width: 148px; height: 81px; transform: rotate(-6deg); }
+  .air-pcb { inset: 4px 8px 1px 1px; border: 1px solid #a5956a; border-radius: 10px 3px 7px 4px;
+    background: radial-gradient(circle at 5px 5px,#293a33 1.2px,#c2ad7e 1.6px 2.5px,transparent 3px),#344e44; }
+  .air-shell { position: absolute; inset: 4px 4px 6px 8px; border: 1px solid #b8c5ba; border-radius: 7px 3px 5px 3px;
+    background: linear-gradient(155deg,#a5b4af,#82988f 46%,#60796f); box-shadow: inset 1px 2px 0 #c5ccc0, inset -2px -3px 0 #53675f; }
+  .air-inlet { position: absolute; top: 8px; left: 8px; width: 46px; height: 46px; border-radius: 50%; border: 2px solid #52665b;
+    background: repeating-conic-gradient(from 8deg,#526158 0deg 14deg,#24392f 15deg 53deg,#78857a 54deg 60deg);
+    box-shadow: inset 0 0 0 2px #28392f,0 1px 0 #c4d0bb; }
+  .air-inlet i { inset: 15px; border-radius: 50%; background: #8b9c90; box-shadow: 0 0 0 1px #32473b; }
+  .air-vents { position: absolute; top: 12px; right: 9px; width: 45px; height: 17px;
+    background: repeating-linear-gradient(105deg,transparent 0 3px,#364c42 3px 5px, #afbbad 5px 6px); }
+  .air-mark { bottom: 10px; right: 21px; color: #203b32; font: bold 10px var(--mono); letter-spacing: .05em; }
+  .air-lamp { right: 11px; bottom: 13px; width: 5px; height: 5px; border-radius: 50%; background: #45685b; }
+  .air-connector { right: 0; top: 29px; width: 11px; height: 18px; border: 1px solid #a7a48b;
+    background: repeating-linear-gradient(0deg,#c8c3a7 0 3px,#767968 3px 5px); }
+  .air-sensor .node-pad { left: calc(100% - 2px); top: 38px; }
+  :global(.project-card:is([data-energized], :hover, :focus-within)) .air-lamp { background: #b8ffcb; box-shadow: 0 0 7px 2px #8aefad; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.pcb:has(.pcb-motion:not([data-paused])) .project-card[data-energized]) .air-inlet { animation: intake-turn 750ms linear; }
+  }
+  @keyframes intake-turn { to { transform: rotate(180deg); } }
+  .generic { width: 65px; height: 55px; }
+  .generic-package { inset: 0; border: 4px dashed #a79b7e; background: #28352e; }
+  :global(.project-card:is([data-energized], :hover, :focus-within)) .lcd-glass { background-color: #c6ffd9; box-shadow: inset 0 0 12px #b6ffcd; }
+  :global(.project-card:is([data-energized], :hover, :focus-within)) .lamp-light { opacity: .62; }
+  :global(.project-card:is([data-energized], :hover, :focus-within)) .probe-head b,
+  :global(.project-card:is([data-energized], :hover, :focus-within)) .line-sensors i { background: #b3ffcc; box-shadow: 0 0 5px 2px #94ffbc; }
+</style>
+
+<style>
+  @media (max-width: 800px) {
+    .air-connector { right: auto; left: -6px; }
+    .air-sensor .node-pad { left: -5px; }
+    .climate .node-pad, .generic .node-pad { left: 0; }
+    .probe { transform: rotate(164deg); }
+  }
+  @media (max-width: 480px) {
+    .device { zoom: .78; }
+  }
+</style>

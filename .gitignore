@@ -1,4 +1,3 @@
-docs/.vitepress/dist
-docs/.vitepress/cache
-.history
-node_modules
+node_modules/
+dist/
+.astro/

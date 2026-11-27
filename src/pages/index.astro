@@ -1,0 +1,49 @@
+---
+import BoardDevice from '../components/BoardDevice.astro';
+import { getCollection } from 'astro:content';
+import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
+
+const projects = await getCollection('projects');
+const experiments = await getCollection('experiments');
+const layoutOrder = ['desk-climate', 'voice-lamp', 'plant-monitor', 'desk-rover'];
+const order = (id: string) => layoutOrder.includes(id) ? layoutOrder.indexOf(id) : layoutOrder.length;
+projects.sort((a, b) => order(a.id) - order(b.id) || a.id.localeCompare(b.id));
+---
+
+<WorkbenchLayout title="电路板地图 · 硬件工作台" description="沿着 ESP32 的电路走线，浏览硬件项目和实验记录。">
+  <section class="pcb" aria-labelledby="pcb-title">
+    <div class="pcb-fasteners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header class="pcb-header">
+      <div><h1 id="pcb-title">电路板地图</h1>
+        <p>{projects.length} 个硬件项目 <span aria-hidden="true">/</span> {experiments.length} 条实验记录</p></div>
+      {projects.length > 0 && <button class="pcb-motion" type="button" hidden><span class="pcb-motion-glyph" aria-hidden="true"></span><span>暂停走线</span></button>}
+    </header>
+    {projects.length ? <div class="map" id="projects">
+      <canvas class="pcb-traces" aria-hidden="true"></canvas>
+      <div class="hub" aria-hidden="true">
+        <div class="antenna"></div><div class="shield"><b>ESP32</b><span>主控</span></div>
+      </div>
+      <div class="board-furniture" aria-hidden="true"><i class="header-pins"></i><i class="smd-bank"></i><i class="via-bank"></i><i class="smd-pair"></i></div>
+      <ul class="project-grid" role="list" aria-label="项目节点">
+        {projects.map(({id, data}, index) => {
+          const count = experiments.filter(({data}) => data.project.id === id).length;
+          return <li class="project-card" data-project={id} data-device={data.device}>
+            <a href={`/projects/${id}/`} class="module-body">
+              <BoardDevice kind={data.device} />
+              <div class="module-info">
+                <div class="module-silkscreen" aria-hidden="true"><i class="module-led"></i>J{String(index + 1).padStart(2, '0')} / {data.board}</div>
+                <h2>{data.title}</h2>
+                <small>{count} 条记录 <span>·</span> {data.status}</small>
+              </div>
+            </a>
+          </li>;
+        })}
+      </ul>
+    </div> : <p id="projects">还没有项目。</p>}
+  </section>
+</WorkbenchLayout>
+<script>
+  import { startBoard } from '../scripts/pcb-motion';
+  const board = document.querySelector<HTMLElement>('.pcb');
+  if (board) startBoard(board);
+</script>

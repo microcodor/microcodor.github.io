@@ -1,0 +1,36 @@
+---
+import '../styles/workbench.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#content">跳到内容</a>
+    <header class="site-header">
+      <div class="frame header-inner">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>硬件工作台</a>
+        <nav aria-label="主导航">
+          <a href="/#projects">浏览项目</a>
+        </nav>
+      </div>
+    </header>
+    <main class="frame" id="content" tabindex="-1"><slot /></main>
+    <footer class="frame site-footer">
+      <span>硬件工作台</span>
+      <a href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>

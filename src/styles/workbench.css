@@ -1,0 +1,167 @@
+:root {
+  color-scheme: dark;
+  --surface: #070e12;
+  --ink: #e4f4f4;
+  --muted: #a2b5b9;
+  --rule: #24363e;
+  --signal: #9afde7;
+  --copper: #bf9863;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body { min-width: 280px; margin: 0; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+::selection { color: #06201d; background: var(--signal); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.frame { width: min(1220px, calc(100% - 72px)); margin-inline: auto; }
+[id] { scroll-margin-top: 24px; }
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  padding: 8px 12px;
+  color: var(--surface);
+  background: var(--signal);
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: none; }
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 54px; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 720; white-space: nowrap; }
+.brand-mark {
+  position: relative;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border: 1px solid var(--copper);
+  border-radius: 3px;
+  background: #162520;
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+.brand-mark::after { position: absolute; inset: 6px 3px; border-block: 1px solid var(--copper); content: ""; }
+.header-inner nav a { padding-block: 11px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.header-inner nav a:hover, .site-footer a:hover { color: var(--signal); }
+
+.pcb {
+  position: relative;
+  isolation: isolate;
+  margin-block: 24px 0;
+  padding: 32px clamp(32px, 4vw, 62px) 38px;
+  border: 1px solid #46636a;
+  border-radius: 15px 7px 15px 7px;
+  background:
+    radial-gradient(circle, #75aaa333 .65px, transparent 1px) 4px 4px / 12px 12px,
+    radial-gradient(ellipse at 54% 18%, #17362f 0%, transparent 69%),
+    linear-gradient(145deg, #112623, #0a191c 76%);
+  box-shadow: inset 0 0 0 5px #080f1255, inset 0 -3px 0 #060d12, 0 25px 54px #0006;
+}
+
+.pcb-traces { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+.pcb-fasteners { position: absolute; inset: 13px; z-index: -1; pointer-events: none; }
+.pcb-fasteners i {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #caab76;
+  border-radius: 50%;
+  background: radial-gradient(circle, #061012 0 30%, #685945 34% 44%, #ad9367 46% 54%, #3a3c34 60%);
+  box-shadow: 0 0 0 3px #0a181b, 0 0 0 4px #71827b27;
+}
+.pcb-fasteners i:nth-child(1) { inset: 0 auto auto 0; }
+.pcb-fasteners i:nth-child(2) { inset: 0 0 auto auto; }
+.pcb-fasteners i:nth-child(3) { inset: auto 0 0 auto; }
+.pcb-fasteners i:nth-child(4) { inset: auto auto 0 0; }
+
+.pcb-header { position: relative; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; }
+.pcb-header h1 {
+  margin: 0;
+  font-size: clamp(27px, 3.1vw, 42px);
+  font-weight: 740;
+  letter-spacing: -.065em;
+  line-height: 1.13;
+}
+.pcb-header p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+.pcb-header p span { margin-inline: 4px; color: var(--copper); }
+
+.pcb-motion {
+  align-items: center;
+  gap: 8px;
+  min-height: 35px;
+  padding: 7px 10px;
+  border: 1px solid #47645c;
+  border-radius: 4px;
+  color: #cce8df;
+  background: #0a1817;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pcb-motion:not([hidden]) { display: inline-flex; }
+.pcb-motion:hover { border-color: var(--signal); color: var(--signal); }
+.pcb-motion-glyph { width: 8px; height: 9px; border-inline: 2px solid currentColor; }
+.pcb-motion[data-paused] .pcb-motion-glyph { height: 0; width: 0; border: 5px solid transparent; border-right: 0; border-left: 8px solid currentColor; }
+
+.map { position: relative; isolation: isolate; margin-top: 3px; }
+.project-grid {
+  display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); grid-auto-rows: minmax(174px,auto);
+  row-gap: 22px; padding: 4px 0 14px; margin: 0; list-style: none;
+}
+.project-card { min-width: 0; align-self: center; justify-self: center; z-index: 1; }
+.project-card:nth-child(odd) { grid-column: 2 / span 4; }
+.project-card:nth-child(even) { grid-column: 8 / span 4; }
+.project-card[data-project="desk-climate"] { grid-column: 1 / span 4; padding-top: 19px; }
+.project-card[data-project="voice-lamp"] { grid-column: 8 / span 3; align-self: start; }
+.project-card[data-project="plant-monitor"] { grid-column: 3 / span 4; align-self: end; }
+.project-card[data-project="desk-rover"] { grid-column: 9 / span 4; }
+.module-body { display: grid; width: fit-content; justify-items: start; gap: 12px; }
+.module-body:focus-visible { outline-style: dashed; outline-offset: 7px; }
+.module-info { position: relative; color: #e0e8d7; text-shadow: 0 1px 2px #101f17; }
+.module-info h2 { margin: 4px 0 2px; font-size: clamp(14px,1.25vw,18px); line-height: 1.4; }
+.module-info small { font-size: 11px; color: #b8c7b5; }
+.module-info small span { margin: 0 2px; }
+.module-silkscreen { font: 10px var(--mono); color: #d1c69d; letter-spacing: .06em; display:flex; align-items:center; gap:6px; }
+.module-led { width: 5px; height: 5px; border-radius: 50%; background: #879c7c; }
+.project-card:is([data-energized], :hover, :focus-within) .module-led { background: #b5ffd0; box-shadow: 0 0 7px #82ffb2; }
+.project-card:is(:hover, :focus-within) h2 { text-decoration: underline; text-underline-offset: 3px; }
+.project-card[data-device="probe"] .module-body { gap: 24px; }
+.project-card[data-device="rover"] .module-body { justify-items: center; }
+.board-furniture { position: absolute; inset: 0; pointer-events: none; }
+.board-furniture i { position: absolute; }
+.header-pins { left: 35%; top: 9%; width: 64px; height: 15px; border: 2px solid #303e30; background: radial-gradient(circle,#c7b98a 0 1.3px,#484738 2px,transparent 3px) 0 0/8px 6px,#212b24; box-shadow: 1px 2px 3px #07140d; }
+.smd-bank, .smd-pair { width: 27px; height: 19px; left: 37%; top: 39%; transform: rotate(90deg); background: repeating-linear-gradient(90deg,transparent 0 4px,#263b30 4px 8px),linear-gradient(#b0ad93 0 18%,#635c46 18% 82%,#b0ad93 82%); }
+.smd-pair { left: 66%; top: 70%; width: 18px; height: 10px; transform: none; }
+.via-bank { top: 85%; left: 57%; width: 41px; height: 18px; background: radial-gradient(circle,#162b20 0 1.4px,#a09769 1.6px 2.2px,transparent 2.7px) 0 0/8px 8px; }
+.hub {
+  position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 96px; padding: 7px; border: 1px solid #b69a65;
+  background: #19281f; box-shadow: 0 7px 16px #050e08a0;
+}
+.hub::before, .hub::after { content: ""; position: absolute; top: 26%; bottom: 9%; width: 5px; background: repeating-linear-gradient(#c8ac7c 0 4px, transparent 4px 8px); }
+.hub::before { right: 100%; } .hub::after { left: 100%; }
+.antenna { width: 90%; height: 17px; margin: 0 auto 6px; background: repeating-linear-gradient(90deg, #c6a976 0 2px, transparent 2px 9px); mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 9px), repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 0 / 18px 28px; border-block: 2px solid #c6a976; }
+.shield { display: grid; place-content: center; gap: 3px; text-align: center; height: 74px; color: #34443c; background: linear-gradient(125deg, #d2d6bf, #9da99e 40%, #bdc4ae 75%, #a0ac99); border: 2px outset #b7c0b2; }
+.shield b { font: 700 18px var(--mono); letter-spacing: -.05em; }
+.shield span { font-size: 10px; }
+.site-footer { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; padding-block: 8px 16px; color: var(--muted); font-size: 12px; }
+@media (max-width: 800px) {
+  .frame { width: calc(100% - 28px); }
+  .pcb { margin-top: 14px; padding: 28px clamp(18px, 5vw, 36px) 25px; }
+  .pcb-fasteners { inset: 7px; } .pcb-fasteners i { width: 9px; height: 9px; }
+  .project-grid { grid-template-columns: minmax(0,1fr); grid-auto-rows: auto; row-gap: 30px; padding: 100px 0 15px 35px; }
+  .project-grid .project-card { grid-column: 1; align-self: center; padding-top: 0; justify-self: start; }
+  .project-grid .module-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 17px; }
+  .board-furniture { display: none; }
+  .hub { left: 19px; top: 12px; transform: none; width: 66px; padding: 4px; }
+  .antenna { height: 12px; margin-bottom: 3px; }
+  .shield { height: 42px; } .shield b { font-size: 15px; }
+  .pcb-header h1 { font-size: 28px; }
+}
