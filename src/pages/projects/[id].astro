@@ -33,6 +33,7 @@ const stepLinks = records.map(({ id, data }) => ({
   }}
   sidebar={[
     { label: '返回工作台', link: '/' },
+    { label: '硬件工程师课程', link: '/courses/hardware/' },
     { label: '项目概览', link: `${projectPath}#_top`, attrs: { 'data-project-section': '_top', 'aria-current': 'location' } },
     ...(stepLinks.length ? [{ label: '实验步骤', items: stepLinks }] : []),
   ]}
