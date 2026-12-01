@@ -30,6 +30,8 @@ const stepLinks = records.map(({ id, data }) => ({
     title: project.data.title,
     description: `${project.data.title}的项目介绍与实验记录。`,
     tableOfContents: false,
+    prev: false,
+    next: false,
   }}
   sidebar={[
     { label: '返回工作台', link: '/' },
